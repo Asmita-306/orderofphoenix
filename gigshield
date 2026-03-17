@@ -1,0 +1,166 @@
+# 🛡️ GigShield — AI-Powered Parametric Income Insurance for Food Delivery Partners
+
+> Guidewire DEVTrails 2026 | Team [YOUR TEAM NAME]
+
+---
+
+## 🧑‍🤝‍🧑 The Persona: Zomato/Swiggy Delivery Partner
+
+**Meet Ravi**, a 26-year-old Swiggy delivery partner in Chennai.
+He earns ₹600–₹900/day (₹4,000–₹6,000/week) doing 15–20 deliveries.
+When it rains heavily, Swiggy reduces active zones — Ravi earns ₹0.
+When there's a curfew or local strike, he cannot even leave home.
+He has **no savings buffer** and **no insurance** for these lost days.
+
+**GigShield solves this.**
+
+---
+
+## 💡 Core Idea: Parametric Income Insurance
+
+GigShield is NOT health or vehicle insurance.
+It insures **lost income** caused by **external, verifiable disruptions**.
+
+When a trigger event is detected automatically (e.g., rainfall > 50mm),
+Ravi receives a payout **within minutes — no claim form needed.**
+
+---
+
+## ⚡ Parametric Triggers (What Causes a Payout)
+
+| Trigger | Data Source | Threshold | Payout |
+|---|---|---|---|
+| Heavy Rainfall | OpenWeatherMap API | > 50mm in 3hrs | ₹300/day |
+| Extreme Heat | OpenWeatherMap API | > 43°C | ₹200/day |
+| Severe Air Pollution | AQICN API (free) | AQI > 300 | ₹200/day |
+| Local Curfew/Strike | News API / Manual flag | Govt notification | ₹400/day |
+| Flood Alert | IMD API / mock | Red alert issued | ₹500/day |
+
+> Coverage is for INCOME LOSS ONLY. No vehicle, health, or accident payouts.
+
+---
+
+## 💰 Weekly Premium Pricing Model
+
+Gig workers are paid weekly. So our premiums are weekly too.
+
+| Plan | Weekly Premium | Max Weekly Payout | Coverage |
+|---|---|---|---|
+| Basic Shield | ₹29/week | ₹900 | Rain + Heat |
+| Standard Shield | ₹49/week | ₹1,800 | Rain + Heat + Pollution + Strike |
+| Pro Shield | ₹79/week | ₹3,000 | All triggers + Flood |
+
+**How AI makes it dynamic:**
+- A worker in Andheri (flood-prone) pays ₹10 more than one in Bandra Heights
+- A worker with 6+ months history and no fraud claims gets a 15% loyalty discount
+- During monsoon season (Jun–Sep), premiums auto-adjust upward by 20%
+
+---
+
+## 🤖 AI/ML Integration Plan
+
+### 1. Dynamic Premium Calculation (Risk Scoring Model)
+- **Input features:** Worker's delivery zone (lat/long), historical disruption frequency
+  in that zone, worker's tenure on platform, seasonal risk index
+- **Model:** Gradient Boosting (XGBoost) trained on historical weather + earnings data
+- **Output:** A weekly risk score (0–100) that maps to a premium price
+
+### 2. Fraud Detection
+- **GPS Spoofing Detection:** Cross-check worker's last GPS ping against
+  claimed disruption zone. If worker was active during a "flood" event → flag.
+- **Anomaly Detection:** If a worker claims 5 disruption days in a week but
+  platform data shows 3 deliveries completed → flag for review.
+- **Duplicate Prevention:** One claim per disruption event per worker per zone.
+- **Model:** Isolation Forest for anomaly detection on claim patterns
+
+### 3. Claim Auto-Approval Engine
+- Rule-based engine: If trigger threshold met AND worker was in the zone
+  AND no fraud flags → auto-approve and initiate payout
+- Edge cases go to a human review queue
+
+---
+
+## 🔄 Application Workflow
+```
+[Worker Onboarding]
+    ↓
+Ravi downloads GigShield app → enters Swiggy Partner ID
+→ AI pulls zone data + tenure → generates risk profile
+→ Ravi picks a weekly plan → pays via UPI (₹29–₹79/week)
+→ Policy is ACTIVE
+
+[During the Week — Real-Time Monitoring]
+    ↓
+GigShield polls OpenWeatherMap every 30 mins for Ravi's zone
+→ Rainfall detected: 62mm in 3 hours in Chennai South zone
+→ Threshold crossed → Trigger fired
+
+[Automatic Claim — Zero Touch]
+    ↓
+System checks: Was Ravi's policy active? YES
+Was Ravi in the affected zone? YES (last GPS ping confirms)
+Any fraud flags? NO
+→ Claim AUTO-APPROVED in < 2 minutes
+→ ₹300 sent to Ravi's UPI ID instantly
+
+[Ravi gets a WhatsApp notification]
+"GigShield: Heavy rain detected in your zone.
+₹300 income protection payout sent to your UPI. Stay safe! 🌧️"
+```
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Technology | Why |
+|---|---|---|
+| Frontend | React.js (Web) + PWA | Workers access via mobile browser, no app install needed |
+| Backend | Python (FastAPI) | Fast, lightweight API layer |
+| Database | PostgreSQL | Policy, claims, worker data |
+| AI/ML | scikit-learn, XGBoost | Premium scoring + fraud detection |
+| Weather API | OpenWeatherMap (free tier) | Real-time weather triggers |
+| Pollution API | AQICN (free) | AQI triggers |
+| Payments | Razorpay Test Mode | Simulated UPI payouts |
+| Hosting | Render.com / Railway.app (free) | Fast deployment |
+| Notifications | Twilio (free trial) / WhatsApp API | Payout alerts |
+
+**Why Web (PWA) over Native App?**
+Delivery partners don't want to install another app. A PWA works on any Android
+browser, sends push notifications, and works offline for key screens.
+
+---
+
+## 📱 Key Screens (Prototype Plan)
+
+1. **Onboarding** — Enter Swiggy Partner ID, zone, weekly earnings → get risk score
+2. **Dashboard** — Active policy, this week's coverage, payout history
+3. **Live Monitor** — Real-time weather/disruption status for their zone
+4. **Claims** — Auto-triggered claims with status tracker
+5. **Admin Panel** — Insurer view: loss ratios, fraud flags, zone-wise risk map
+
+---
+
+## 📊 Business Viability
+
+- **Target market:** 5 million+ food delivery partners in India
+- **If 100,000 workers subscribe to Basic Shield:**
+  Revenue = 100,000 × ₹29/week = ₹2.9 crore/week
+- **Expected loss ratio:** 60–65% (payouts / premiums)
+- **Profitable at scale** with AI reducing fraudulent claims
+
+---
+
+## 🗓️ Development Roadmap
+
+| Phase | Weeks | What We Build |
+|---|---|---|
+| Phase 1 | Weeks 1-2 | Architecture, README, UI mockups |
+| Phase 2 | Weeks 3-4 | Registration, Policy Management, Premium Calculator, Claims |
+| Phase 3 | Weeks 5-6 | Fraud Detection, Payout System, Analytics Dashboard |
+
+---
+
+## 👥 Team
+- [Name 1] — [Role]
+- [Name 2] — [Role]
+- [Name 3] — [Role]
